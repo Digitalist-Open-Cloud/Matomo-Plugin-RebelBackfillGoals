@@ -1,9 +1,9 @@
 # Rebel Backfill Goals
 
-[![PHPCS check](https://github.com/Digitalist-Open-Cloud/RebelBackfillGoals/actions/workflows/phpcs.yaml/badge.svg)](https://github.com/Digitalist-Open-Cloud/RebelBackfillGoals/actions/workflows/phpcs.yaml)
-[![Semgrep OSS scan](https://github.com/Digitalist-Open-Cloud/RebelBackfillGoals/actions/workflows/semgrep.yaml/badge.svg)](https://github.com/Digitalist-Open-Cloud/RebelBackfillGoals/actions/workflows/semgrep.yaml)
-[![Test plugin with Matomo](https://github.com/Digitalist-Open-Cloud/RebelBackfillGoals/actions/workflows/matomo.yaml/badge.svg)](https://github.com/Digitalist-Open-Cloud/RebelBackfillGoals/actions/workflows/matomo.yaml)
-[![PHPStan check](https://github.com/Digitalist-Open-Cloud/RebelBackfillGoals/actions/workflows/phpstan.yaml/badge.svg)](https://github.com/Digitalist-Open-Cloud/RebelBackfillGoals/actions/workflows/phpstan.yaml)
+[![PHPCS check](https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelBackfillGoals/actions/workflows/phpcs.yaml/badge.svg)](https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelBackfillGoals/actions/workflows/phpcs.yaml)
+[![Semgrep OSS scan](https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelBackfillGoals/actions/workflows/semgrep.yaml/badge.svg)](https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelBackfillGoals/actions/workflows/semgrep.yaml)
+[![Test plugin with Matomo](https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelBackfillGoals/actions/workflows/matomo.yaml/badge.svg)](https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelBackfillGoals/actions/workflows/matomo.yaml)
+[![PHPStan check](https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelBackfillGoals/actions/workflows/phpstan.yaml/badge.svg)](https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-RebelBackfillGoals/actions/workflows/phpstan.yaml)
 
 A Matomo plugin that fills a goal with the conversions earlier visits would have had. Matomo
 counts a goal from the moment it is created. This plugin goes through the stored page views,
