@@ -1,0 +1,62 @@
+<div class="rebelBackfill" data-idsite="{{ idSite }}" data-currency="{{ currency }}" data-texts="{{ texts|json_encode }}">
+    <div class="card">
+        <div class="card-content">
+            <h2 class="card-title">{{ 'RebelBackfillGoals_Title'|translate }}</h2>
+            <p class="rebelBackfillHelp">{{ 'RebelBackfillGoals_Intro'|translate }}</p>
+            {% if goals is empty %}
+            <p class="rebelBackfillHint">{{ 'RebelBackfillGoals_NoGoals'|translate }}</p>
+            {% elseif period.start_date is null %}
+            <p class="rebelBackfillHint">{{ 'RebelBackfillGoals_ErrorNoDays'|translate }}</p>
+            {% else %}
+            <div class="rebelBackfillRow">
+                <label>{{ 'General_Goal'|translate }}
+                    <select class="rebelBackfillGoal browser-default">
+                        {% for goal in goals %}
+                        <option value="{{ goal.idgoal }}"{% if not goal.is_supported %} disabled{% endif %}>{{ goal.name }}{% if not goal.is_supported %} ({{ 'RebelBackfillGoals_NotSupported'|translate }}){% endif %}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>{{ 'RebelBackfillGoals_PreviewDay'|translate }}
+                    <input type="date" class="rebelBackfillPreviewDay browser-default" min="{{ period.start_date }}" max="{{ period.end_date }}" value="{{ period.end_date }}">
+                </label>
+                <label>{{ 'RebelBackfillGoals_PreviewLength'|translate }}
+                    <select class="rebelBackfillPreviewDays browser-default">
+                        <option value="1">{{ 'RebelBackfillGoals_PreviewOneDay'|translate }}</option>
+                        <option value="{{ period.preview_max_days }}">{{ 'RebelBackfillGoals_PreviewWeek'|translate }}</option>
+                    </select>
+                </label>
+                <button type="button" class="btn-flat rebelBackfillPreview">{{ 'RebelBackfillGoals_Preview'|translate }}</button>
+            </div>
+            <p class="rebelBackfillHint">{{ 'RebelBackfillGoals_PreviewHelp'|translate }}</p>
+
+            <div class="rebelBackfillResult" hidden aria-live="polite">
+                <div class="rebelBackfillNumbers"></div>
+                <div class="rebelBackfillBars"></div>
+                <div class="rebelBackfillExamples">
+                    <h3>{{ 'RebelBackfillGoals_Examples'|translate }}</h3>
+                    <ul></ul>
+                </div>
+            </div>
+            <p class="rebelBackfillHint rebelBackfillNote" hidden></p>
+
+            <hr>
+            <div class="rebelBackfillRow">
+                <label>{{ 'RebelBackfillGoals_BackfillFrom'|translate }}
+                    <input type="date" class="rebelBackfillFrom browser-default" min="{{ period.start_date }}" max="{{ period.end_date }}" value="{{ period.start_date }}">
+                </label>
+                <label>{{ 'RebelBackfillGoals_BackfillTo'|translate }}
+                    <input type="date" class="rebelBackfillTo browser-default" min="{{ period.start_date }}" max="{{ period.end_date }}" value="{{ period.end_date }}">
+                </label>
+                <button type="button" class="btn rebelBackfillAdd" data-max-days="{{ period.max_days }}"></button>
+            </div>
+            <p class="rebelBackfillHint">{{ 'RebelBackfillGoals_PeriodHelp'|translate(period.start_date, period.end_date, period.max_days) }}</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-content">
+            <h2 class="card-title">{{ 'RebelBackfillGoals_Runs'|translate }}</h2>
+            <div class="rebelBackfillRuns"></div>
+        </div>
+    </div>
+</div>

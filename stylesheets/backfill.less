@@ -1,0 +1,149 @@
+.rebelBackfill {
+  [hidden] {
+    display: none !important;
+  }
+
+  .rebelBackfillHelp {
+    max-width: 75ch;
+  }
+
+  .rebelBackfillHint,
+  small {
+    color: @theme-color-text-lighter;
+  }
+
+  .rebelBackfillRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: flex-end;
+    margin: 16px 0 6px;
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    select,
+    input {
+      min-width: 160px;
+      height: 36px;
+    }
+  }
+
+  .rebelBackfillResult {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 40px;
+    margin: 22px 0 8px;
+
+    h3 {
+      font-size: 12px;
+      margin: 0 0 6px;
+      color: @theme-color-text-lighter;
+    }
+  }
+
+  .rebelBackfillNumber {
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 14px;
+
+    small {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+    }
+  }
+
+  .rebelBackfillBars {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    height: 130px;
+  }
+
+  .rebelBackfillBar {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    width: 34px;
+    height: 100%;
+    font-size: 11px;
+
+    i {
+      display: block;
+      width: 100%;
+      background: @theme-color-brand;
+      margin: 2px 0;
+    }
+  }
+
+  .rebelBackfillExamples {
+    flex: 1;
+    min-width: 260px;
+
+    ul {
+      margin: 0;
+    }
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      margin-bottom: 4px;
+    }
+
+    code {
+      overflow-wrap: anywhere;
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+  }
+
+  .rebelBackfillRun {
+    display: grid;
+    grid-template-columns: 1.4fr 1.4fr 110px 130px;
+    gap: 14px;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid @theme-color-background-tinyContrast;
+
+    &:first-child {
+      border-top: 0;
+    }
+
+    small {
+      display: block;
+    }
+
+    progress {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+    }
+  }
+
+  .rebelBackfillStatus {
+    justify-self: start;
+    border-radius: 10px;
+    padding: 2px 10px;
+    font-size: 12px;
+    background: @theme-color-background-tinyContrast;
+  }
+
+  [data-status="done"] .rebelBackfillStatus {
+    background: #e8f5e9;
+    color: #1b5e20;
+  }
+
+  [data-status="stopped"] .rebelBackfillStatus,
+  .rebelBackfillError {
+    color: #b84700;
+  }
+}

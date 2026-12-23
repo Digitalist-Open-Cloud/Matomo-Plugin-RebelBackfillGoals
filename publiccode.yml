@@ -1,0 +1,42 @@
+publiccodeYmlVersion: "0"
+
+name: "Rebel Backfill Goals"
+url: "https://github.com/Digitalist-Open-Cloud/RebelBackfillGoals"
+platforms:
+  - web
+categories:
+  - data-analytics
+developmentStatus: beta
+softwareType: addon
+organisation:
+  uri: "https://digitalist.cloud"
+  name: Digitalist Open Cloud
+description:
+  en:
+    shortDescription: "Matomo plugin that fills a goal with the conversions earlier visits would have had, with preview and undo."
+    longDescription: |
+      Rebel Backfill Goals is a plugin for Matomo, the open source web analytics platform.
+      Matomo counts a goal from the moment it is created, so a new goal starts with empty
+      reports. This plugin goes through the stored page views, downloads, outlinks and events
+      of a period, adds a conversion for each one that matches the goal, and has Matomo process
+      the reports of those days again. A preview shows what a backfill would add before
+      anything is changed, and a backfill can be undone. Conversions that Matomo tracked itself
+      are never added twice and never removed.
+    features:
+      - "Backfill goals triggered by a page address, a page title, a download, an outlink or an event"
+      - "Preview of up to seven days, by day and with examples, that changes nothing"
+      - "Undo of a backfill"
+      - "Console command with a dry run"
+      - "Limit on the days of one backfill, as a setting or in the config file"
+legal:
+  license: GPL-3.0-or-later
+maintenance:
+  type: internal
+  contacts:
+    - name: Digitalist Open Cloud
+      email: cloud@digitalist.com
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - en
+    - sv
