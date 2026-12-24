@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Requires Matomo 6.
+
 ### Added
 
 - Backfill of a goal: the conversions that earlier visits would have had are added for a period, for goals triggered by a page address, a page title, a download, an outlink or an event.

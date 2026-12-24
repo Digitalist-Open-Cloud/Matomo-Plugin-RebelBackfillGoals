@@ -1,10 +1,10 @@
 {
     "name": "RebelBackfillGoals",
     "description": "Fill a goal with the conversions that earlier visits would have had: preview them, add them to the reports, and undo it again.",
-    "version": "5.0.0",
+    "version": "6.0.0",
     "theme": false,
     "require": {
-        "matomo": ">=5.14.1-stable,<6.0.0-b1",
+        "matomo": ">=6.0.0-b1,<7.0.0-b1",
         "php": ">=8.3.0"
     },
     "authors": [
