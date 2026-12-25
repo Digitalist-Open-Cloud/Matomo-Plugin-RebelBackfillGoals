@@ -18,7 +18,7 @@ use Piwik\Plugins\RebelBackfillGoals\Backfill;
 use Piwik\Plugins\RebelBackfillGoals\Model;
 
 /**
- * Backfills a goal without the time limit of a request, and shows what a backfill would add.
+ * Backfills a goal.
  */
 class Run extends ConsoleCommand
 {
@@ -68,7 +68,6 @@ class Run extends ConsoleCommand
                     return $this->dryRun($backfill, $idSite, $goal, $start, $end);
                 }
                 $idRun = (int) $backfill->start($idSite, $goal, $start, $end, 'console')['idrun'];
-                // the audit log hears of API calls only
                 Piwik::postEvent('RebelBackfillGoals.run.started', [$idSite, $idRun, $goal['name'], $start, $end]);
                 $output->writeln("Run $idRun started.");
             } elseif ($model->find($idSite, $idRun) === null) {
@@ -84,7 +83,6 @@ class Run extends ConsoleCommand
             return self::FAILURE;
         }
 
-        // the goal is read again in every step, which needs access to the website
         Access::doAsSuperUser(function () use ($backfill, $model, $idSite, $idRun, $output) {
             $before = null;
             while ($backfill->advance($idSite, $idRun, 10)) {
